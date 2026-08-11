@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>只彤瓜的私人博客</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, "Microsoft Yahei", sans-serif;
+}
+body{
+    background-color: #edf6ff;
+    color: #222;
+}
+header{
+    background-color: #ffffff;
+    padding: 12px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo{
+    font-size: 22px;
+    font-weight: bold;
+    color: #2b7bcc;
+}
+nav a{
+    margin: 0 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+nav a:hover{
+    color: #2b7bcc;
+}
+.banner{
+    width: 100%;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+}
+.banner-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.arrow{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 36px;
+    color: white;
+    background: rgba(0,0,0,0.25);
+    padding: 2px 12px;
+    cursor: pointer;
+    user-select: none;
+}
+.left{
+    left: 10px;
+}
+.right{
+    right: 10px;
+}
+.dots{
+    position: absolute;
+    bottom: 16px;
+    width: 100%;
+    text-align: center;
+}
+.dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    display: inline-block;
+    margin: 0 4px;
+}
+.dot.active{
+    background: #fff;
+}
+.container{
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+}
+.side-card{
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px #cce0f5;
+    height: fit-content;
+}
+.avatar{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px;
+    border: 3px solid #2b7bcc;
+}
+.side-card h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+.side-item{
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.main-card{
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px #cce0f5;
+}
+.page{
+    display: none;
+}
+.page.active{
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.main-card h3{
+    margin-bottom: 18px;
+    color: #223355;
+}
+.photo-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.photo-grid img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.hobby-item{
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 14px;
+    border-bottom: 1px dashed #cce0f5;
+    padding-bottom: 16px;
+}
+.hobby-item img{
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.hobby-desc h4{
+    margin-bottom: 8px;
+}
+.hobby-desc p{
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+}
+.skill-block{
+    margin: 20px 0;
+}
+.skill-tag{
+    display: inline-block;
+    background: #edf4fc;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin: 4px;
+    font-size: 13px;
+}
+.contact-wrap{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.contact-info p{
+    margin: 12px 0;
+    font-size: 14px;
+}
+form input,
+form textarea{
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #dde5f2;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    color: #222;
+}
+form button{
+    width: 100%;
+    padding: 11px;
+    background: #3490ed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+footer{
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #666;
+}
+.lock-box{
+    text-align: center;
+    padding: 40px 10px;
+}
+.diary-content{
+    display: none;
+}
+textarea.diary-input{
+    min-height: 140px;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">只彤瓜的私人博客</div>
+    <nav>
+        <a href="#!" onclick="switchPage(0)">首页</a>
+        <a href="#!" onclick="switchPage(1)">我的爱好</a>
+        <a href="#!" onclick="switchPage(2)">我的相册</a>
+        <a href="#!" onclick="switchPage(3)">技能介绍</a>
+        <a href="#!" onclick="switchPage(4)">联系我</a>
+        <a href="#!" onclick="switchPage(5)">🔒私密日记</a>
+        <span>Welcome to my space!</span>
+    </nav>
+</header>
+
+<div class="banner">
+    <img class="banner-img" id="banImg" src="img/photo‑1.jpg">
+    <div class="arrow left" onclick="prev()">&lsaquo;</div>
+    <div class="arrow right" onclick="next()">&rsaquo;</div>
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="side-card">
+        <img class="avatar" src="img/avatar.jpg">
+        <h2>只彤瓜</h2>
+        <div class="side-item">学校：暂无</div>
+        <div class="side-item">班级：暂无</div>
+        <div class="side-item">星座：暂无</div>
+        <div class="side-item">爱好：动漫、游戏、网页制作</div>
+        <div class="side-item">家乡：暂无</div>
+    </div>
+
+    <div class="main-card">
+        <div class="page active" id="p0">
+            <h3>关于我</h3>
+            <p style="font-size:14px;line-height:1.7;">
+Hello，我是只彤瓜，欢迎来到我的私人博客。这里用来记录我的生活、爱好、游戏日常和一些想法。
+<br><br>
+我喜欢看火影忍者和 JOJO 的奇妙冒险，也喜欢玩罗布勒斯、火影忍者手游和我的世界。除了看动漫和玩游戏，我也在学习网页制作，希望能做出更多属于自己的小网站。
+<br><br>
+未来我想继续学习 HTML、CSS 和 JavaScript，把自己的博客做得更漂亮、更有趣。如果你也喜欢动漫和游戏，欢迎通过联系页面找我交流！
+            </p>
+            <h3 style="margin-top:24px;">我的摄影作品</h3>
+            <div class="photo-grid">
+                <img src="img/photo‑1.jpg">
+                <img src="img/photo‑2.jpg">
+                <img src="img/photo‑3.jpg">
+                <img src="img/photo‑4.jpg">
+                <img src="img/photo‑5.jpg">
+                <img src="img/photo‑6.jpg">
+                <img src="img/photo‑7.jpg">
+                <img src="img/photo‑8.jpg">
+                <img src="img/photo‑9.jpg">
+            </div>
+        </div>
+
+        <div class="page" id="p1">
+            <h3>我的兴趣爱好</h3>
+            <div class="hobby-item">
+                <img src="img/photo‑1.jpg">
+                <div class="hobby-desc">
+                    <h4>动漫</h4>
+                    <p>我爱看火影忍者和 JOJO 的奇妙冒险。火影的热血、羁绊和成长故事很吸引人，JOJO 的剧情、台词和角色设计也很有魅力。</p>
+                </div>
+            </div>
+            <div class="hobby-item">
+                <img src="img/photo‑2.jpg">
+                <div class="hobby-desc">
+                    <h4>游戏</h4>
+                    <p>我喜欢玩罗布勒斯、火影忍者手游和我的世界。罗布勒斯可以玩到很多不同类型的小游戏，火影忍者手游可以体验忍者对战，我的世界则适合建造和探索。</p>
+                </div>
+            </div>
+            <div class="hobby-item">
+                <img src="img/photo‑3.jpg">
+                <div class="hobby-desc">
+                    <h4>网页制作</h4>
+                    <p>我正在学习写网页，做自己的私人博客和小游戏网页。学习 HTML、CSS 和 JavaScript 很有趣，可以把自己的想法变成真正能打开的页面。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="p2">
+            <h3>我的相册</h3>
+            <div class="photo-grid">
+                <img src="img/photo‑1.jpg">
+                <img src="img/photo‑2.jpg">
+                <img src="img/photo‑3.jpg">
+                <img src="img/photo‑4.jpg">
+                <img src="img/photo‑5.jpg">
+                <img src="img/photo‑6.jpg">
+                <img src="img/photo‑7.jpg">
+                <img src="img/photo‑8.jpg">
+                <img src="img/photo‑9.jpg">
+            </div>
+        </div>
+
+        <div class="page" id="p3">
+            <h3>教育背景</h3>
+            <div class="skill-block">
+                <p><strong>学习中</strong></p>
+                <p style="font-size:13px;color:#555;">正在学习网页制作、HTML、CSS 和 JavaScript。</p>
+            </div>
+
+            <h3>专业技能</h3>
+            <div class="skill-block">
+                <span class="skill-tag">HTML网页</span>
+                <span class="skill-tag">CSS样式</span>
+                <span class="skill-tag">简单JavaScript</span>
+                <span class="skill-tag">GitHub部署</span>
+                <span class="skill-tag">解谜ARG网页</span>
+            </div>
+
+            <h3>语言能力</h3>
+            <div class="skill-block">
+                <span class="skill-tag">中文</span>
+                <span class="skill-tag">简单英语</span>
+            </div>
+
+            <h3>兴趣爱好</h3>
+            <div class="skill-block">
+                <p style="font-size:14px;line-height:1.7;">
+<strong>动漫：</strong>爱看火影忍者和 JOJO 的奇妙冒险，喜欢热血剧情和角色成长。<br>
+<strong>游戏：</strong>爱玩罗布勒斯、火影忍者手游、我的世界，喜欢探索、建造和对战。<br>
+<strong>网页制作：</strong>学习写静态网页，做博客和小游戏网页，使用 GitHub Pages 上线。
+                </p>
+            </div>
+        </div>
+
+        <div class="page" id="p4">
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h3>联系我</h3>
+                    <p>我的QQ号：3919678058</p>
+                    <p>欢迎找我一起聊动漫、玩游戏！</p>
+                </div>
+                <div>
+                    <h3>发送消息</h3>
+                    <form>
+                        <input placeholder="你的名字">
+                        <input placeholder="你的邮箱">
+                        <input placeholder="消息主题">
+                        <textarea rows="4" placeholder="你想对我说的话..."></textarea>
+                        <button>发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="p5">
+            <h3>🔒私人日记</h3>
+            <div class="lock-box" id="lockArea">
+                <p>请输入访问密码解锁私人日记</p>
+                <input type="password" id="pwdInput" placeholder="输入密码">
+                <br>
+                <button onclick="unlockDiary()" style="margin-top:10px;">解锁</button>
+            </div>
+            <div class="diary-content" id="diaryBox">
+                <p>这里写只有你自己可以看的日记内容</p>
+                <textarea class="diary-input" id="diaryText" placeholder="写下你的心事..."></textarea>
+                <br>
+                <button onclick="saveDiary()">保存本地日记</button>
+                <button onclick="lockDiary()">重新上锁</button>
+                <p style="margin-top:10px;font-size:13px;">提示：日记保存在你的浏览器本地，清除浏览器数据会丢失</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>只彤瓜的私人博客</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+function switchPage(index){
+    pages.forEach(p=>p.classList.remove("active"));
+    document.getElementById("p"+index).classList.add("active");
+}
+
+const bannerImgs = [
+    "img/photo‑1.jpg",
+    "img/photo‑2.jpg",
+    "img/photo‑3.jpg",
+    "img/photo‑4.jpg",
+    "img/photo‑5.jpg",
+    "img/photo‑6.jpg",
+    "img/photo‑7.jpg",
+    "img/photo‑8.jpg",
+    "img/photo‑9.jpg"
+];
+let banIndex = 0;
+const banImgDom = document.getElementById("banImg");
+
+function renderBan(){
+    banImgDom.src = bannerImgs[banIndex];
+    const dots = document.querySelectorAll(".dot");
+    dots.forEach((d,i)=>d.classList.toggle("active",i===banIndex));
+}
+function next(){
+    banIndex = (banIndex + 1) % bannerImgs.length;
+    renderBan();
+}
+function prev(){
+    banIndex = (banIndex - 1 + bannerImgs.length) % bannerImgs.length;
+    renderBan();
+}
+setInterval(next,4500);
+
+const realPwd = "668899";
+function unlockDiary(){
+    let inputVal = document.getElementById("pwdInput").value;
+    if(inputVal === realPwd){
+        document.getElementById("lockArea").style.display = "none";
+        document.getElementById("diaryBox").style.display = "block";
+        let localDiary = localStorage.getItem("mySecretDiary");
+        if(localDiary) document.getElementById("diaryText").value = localDiary;
+    }else{
+        alert("密码错误！");
+    }
+}
+function lockDiary(){
+    document.getElementById("lockArea").style.display = "block";
+    document.getElementById("diaryBox").style.display = "none";
+    document.getElementById("pwdInput").value = "";
+}
+function saveDiary(){
+    let text = document.getElementById("diaryText").value;
+    localStorage.setItem("mySecretDiary",text);
+    alert("日记已经保存到本地浏览器");
+}
+</script>
+</body>
+</html>
